@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mega Guía Power Query — 50 Ejercicios</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 30px 16px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #38bdf8;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      margin-top: 8px;
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .modulo {
+      margin-bottom: 36px;
+    }
+
+    .modulo-titulo {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f8fafc;
+      background: #1e3a5f;
+      border-left: 5px solid #38bdf8;
+      padding: 12px 18px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .modulo-objetivo {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-top: 2px;
+      margin-bottom: 14px;
+      padding-left: 4px;
+    }
+
+    .ejercicio {
+      background: #1e293b;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      border: 1px solid #334155;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .ejercicio:hover {
+      border-color: #38bdf8;
+    }
+
+    .ejercicio-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      color: #e2e8f0;
+    }
+
+    .ejercicio-btn:focus {
+      outline: 2px solid #38bdf8;
+      outline-offset: -2px;
+    }
+
+    .num {
+      min-width: 32px;
+      height: 32px;
+      background: #0f172a;
+      border: 2px solid #334155;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #38bdf8;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .ejercicio.abierto .num {
+      background: #38bdf8;
+      border-color: #38bdf8;
+      color: #0f172a;
+    }
+
+    .ejercicio-titulo {
+      flex: 1;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .chevron {
+      font-size: 0.8rem;
+      color: #64748b;
+      transition: transform 0.25s;
+    }
+
+    .ejercicio.abierto .chevron {
+      transform: rotate(180deg);
+    }
+
+    .ejercicio-contenido {
+      display: none;
+      padding: 0 18px 18px 18px;
+      border-top: 1px solid #334155;
+    }
+
+    .ejercicio.abierto .ejercicio-contenido {
+      display: block;
+    }
+
+    .ejercicio-contenido p {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    .paso {
+      margin-top: 10px;
+      background: #0f172a;
+      border-radius: 6px;
+      padding: 12px 16px;
+    }
+
+    .paso ol, .paso ul {
+      padding-left: 20px;
+      font-size: 0.875rem;
+      line-height: 1.8;
+      color: #cbd5e1;
+    }
+
+    .paso li {
+      margin-bottom: 4px;
+    }
+
+    .paso li strong {
+      color: #38bdf8;
+    }
+
+    .paso code {
+      background: #1e3a5f;
+      color: #7dd3fc;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: 0.82rem;
+    }
+
+    .paso pre {
+      background: #020817;
+      border: 1px solid #1e3a5f;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-top: 8px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      color: #7dd3fc;
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      line-height: 1.6;
+    }
+
+    .nota {
+      margin-top: 10px;
+      background: #1c2d1e;
+      border-left: 3px solid #4ade80;
+      border-radius: 0 6px 6px 0;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      color: #86efac;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.83rem;
+    }
+
+    th {
+      background: #1e3a5f;
+      color: #38bdf8;
+      padding: 8px 12px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 7px 12px;
+      border-bottom: 1px solid #1e293b;
+      color: #cbd5e1;
+    }
+
+    tr:nth-child(even) td {
+      background: #131f30;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #164e63;
+      color: #38bdf8;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      color: #475569;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>⚡ Mega Guía Power Query</h1>
+  <p>50 ejercicios paso a paso · Haz clic en cada ejercicio para ver las instrucciones</p>
+</header>
+
+<div class="container">
+
+  <!-- ===== MÓDULO 1 ===== -->
+  <div class="modulo">
+    <div class="modulo-titulo">📥 Módulo 1 — Importar y Normalizar Datos</div>
+    <p class="modulo-objetivo">Objetivo: Dominar el proceso de importar, revisar, corregir y estandarizar la información.</p>
+
+    <!-- EJ 1 -->
+    <div class="ejercicio" id="ej1">
+      <button class="ejercicio-btn" onclick="toggle('ej1')">
+        <span class="num">1</span>
+        <span class="ejercicio-titulo">Importar los 4 archivos usando Power Query</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <span class="badge">Archivos: .xlsx y .csv</span>
+        <div class="paso">
+          <ol>
+            <li>Abre Excel → pestaña <strong>Datos</strong></li>
+            <li>Clic en <strong>Obtener datos</strong> → <strong>Desde archivo</strong> → <strong>Desde libro de Excel</strong></li>
+            <li>Selecciona <code>Curso - Finanzas.xlsx</code> → clic en <strong>Importar</strong></li>
+            <li>En el Navegador, selecciona la hoja con los datos → <strong>Transformar datos</strong></li>
+            <li>Repite los pasos 2–4 para <code>Curso - Desarrollador Web.xlsx</code> y <code>Curso - Diseño.xlsx</code></li>
+            <li>Para el CSV: <strong>Obtener datos</strong> → <strong>Desde archivo</strong> → <strong>Desde texto/CSV</strong></li>
+            <li>Selecciona <code>Udemia - Musica.csv</code>, verifica delimitador y codificación → <strong>Transformar datos</strong></li>
+          </ol>
+        </div>
+        <div class="nota">✅ Al finalizar tendrás 4 consultas abiertas en el Editor de Power Query.</div>
+      </div>
+    </div>
+
+    <!-- EJ 2 -->
+    <div class="ejercicio" id="ej2">
+      <button class="ejercicio-btn" onclick="toggle('ej2')">
+        <span class="num">2</span>
+        <span class="ejercicio-titulo">Verificar y unificar nombres de columnas</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>En el Editor de Power Query, abre la primera consulta y anota los nombres de columnas</li>
+            <li>Para renombrar: <strong>doble clic</strong> sobre el encabezado → escribe el nombre correcto → Enter</li>
+            <li>Repite en las 4 consultas hasta que todas tengan los mismos encabezados</li>
+          </ol>
+          <br>
+          <table>
+            <tr><th>Variantes encontradas</th><th>Nombre unificado</th></tr>
+            <tr><td>ID / id / Id</td><td><code>id</code></td></tr>
+            <tr><td>Nombre / nombre / NOMBRE</td><td><code>nombre</code></td></tr>
+            <tr><td>Área / area / Area</td><td><code>area</code></td></tr>
+            <tr><td>Precio / precio / PRECIO</td><td><code>precio</code></td></tr>
+            <tr><td>Suscriptores / suscriptores</td><td><code>suscriptores</code></td></tr>
+            <tr><td>Visualizaciones / visualizaciones</td><td><code>visualizaciones</code></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 3 -->
+    <div class="ejercicio" id="ej3">
+      <button class="ejercicio-btn" onclick="toggle('ej3')">
+        <span class="num">3</span>
+        <span class="ejercicio-titulo">Reordenar columnas al mismo orden lógico</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <p>Orden sugerido: <code>id → nombre → area → precio → suscriptores → visualizaciones</code></p>
+        <div class="paso">
+          <ol>
+            <li>Selecciona la columna a mover (clic en el encabezado)</li>
+            <li><strong>Clic derecho</strong> → <strong>Mover</strong> → elige posición (Al principio / A la izquierda / A la derecha / Al final)</li>
+            <li>También puedes <strong>arrastrar</strong> el encabezado al lugar deseado</li>
+            <li>Repite en las 4 consultas hasta que todas tengan el mismo orden</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 4 -->
+    <div class="ejercicio" id="ej4">
+      <button class="ejercicio-btn" onclick="toggle('ej4')">
+        <span class="num">4</span>
+        <span class="ejercicio-titulo">Corregir tipos de datos (precio, suscriptores, visualizaciones)</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Selecciona la columna <code>precio</code></li>
+            <li>En la cinta: <strong>Inicio</strong> → <strong>Tipo de datos</strong> → <strong>Número decimal</strong> (o Moneda)</li>
+            <li>Selecciona <code>suscriptores</code> → <strong>Número entero</strong></li>
+            <li>Selecciona <code>visualizaciones</code> → <strong>Número entero</strong></li>
+            <li>Para <code>id</code>: elige <strong>Texto</strong> (preserva ceros iniciales) o <strong>Número entero</strong></li>
+            <li>Si aparece el diálogo "Reemplazar paso actual" → elige <strong>Reemplazar</strong></li>
+          </ol>
+        </div>
+        <div class="nota">✅ Repite en las 4 consultas.</div>
+      </div>
+    </div>
+
+    <!-- EJ 5 -->
+    <div class="ejercicio" id="ej5">
+      <button class="ejercicio-btn" onclick="toggle('ej5')">
+        <span class="num">5</span>
+        <span class="ejercicio-titulo">Transformar texto de 'nombre' y 'area' a minúscula</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Selecciona la columna <code>nombre</code> (usa Ctrl+clic para seleccionar varias a la vez)</li>
+            <li>Pestaña <strong>Transformar</strong> → grupo <em>Columna de texto</em> → <strong>Formato</strong> → <strong>Minúsculas</strong></li>
+            <li>Repite para la columna <code>area</code></li>
+            <li>Repite en las 4 consultas</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 6 -->
+    <div class="ejercicio" id="ej6">
+      <button class="ejercicio-btn" onclick="toggle('ej6')">
+        <span class="num">6</span>
+        <span class="ejercicio-titulo">Quitar espacios en blanco de cada campo de texto</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Selecciona todas las columnas de texto: <code>nombre</code>, <code>area</code>, <code>id</code></li>
+            <li><strong>Transformar</strong> → <strong>Formato</strong> → <strong>Recortar</strong> (Trim)</li>
+            <li>Esto elimina espacios al inicio y al final de cada celda</li>
+            <li>Repite en las 4 consultas</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 7 -->
+    <div class="ejercicio" id="ej7">
+      <button class="ejercicio-btn" onclick="toggle('ej7')">
+        <span class="num">7</span>
+        <span class="ejercicio-titulo">Detectar registros con campos nulos</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Haz clic en la flecha de filtro de la columna <code>nombre</code></li>
+            <li>Desmarca todo y solo marca <strong>(null)</strong> → Aceptar → observa los registros problemáticos</li>
+            <li>Anota cuántos hay y cuáles son</li>
+            <li>Quita el filtro → repite el proceso para <code>precio</code> e <code>id</code></li>
+            <li>Decide: ¿eliminar esas filas o completar los datos manualmente?</li>
+          </ol>
+        </div>
+        <div class="nota">💡 Para ver el conteo: observa la barra de estado inferior del Editor de Power Query.</div>
+      </div>
+    </div>
+
+    <!-- EJ 8 -->
+    <div class="ejercicio" id="ej8">
+      <button class="ejercicio-btn" onclick="toggle('ej8')">
+        <span class="num">8</span>
+        <span class="ejercicio-titulo">Generar columna "Fuente de datos"</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>En la consulta de Finanzas: pestaña <strong>Agregar columna</strong> → <strong>Columna personalizada</strong></li>
+            <li>Nombre de la nueva columna: <code>Fuente de datos</code></li>
+            <li>En la fórmula escribe el texto entre comillas según la consulta:</li>
+          </ol>
+          <pre>"Curso - Finanzas"
+"Curso - Desarrollador Web"
+"Curso - Diseño"
+"Udemia - Musica"</pre>
+          <ol start="4">
+            <li>Clic <strong>Aceptar</strong></li>
+            <li>Repite en cada consulta con su nombre correspondiente</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 9 -->
+    <div class="ejercicio" id="ej9">
+      <button class="ejercicio-btn" onclick="toggle('ej9')">
+        <span class="num">9</span>
+        <span class="ejercicio-titulo">Reemplazar valores vacíos en 'area' por "Área desconocida"</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Selecciona la columna <code>area</code></li>
+            <li><strong>Inicio</strong> → <strong>Reemplazar valores</strong></li>
+            <li>En <em>Valor que buscar</em>: deja el campo en blanco</li>
+            <li>En <em>Reemplazar por</em>: escribe <code>Área desconocida</code></li>
+            <li>Clic <strong>Aceptar</strong></li>
+          </ol>
+        </div>
+        <div class="nota">💡 Para nulos: clic derecho en la columna → <strong>Reemplazar valores</strong> → activa la opción <em>Reemplazar usando tipo especial → null</em>.</div>
+      </div>
+    </div>
+
+    <!-- EJ 10 -->
+    <div class="ejercicio" id="ej10">
+      <button class="ejercicio-btn" onclick="toggle('ej10')">
+        <span class="num">10</span>
+        <span class="ejercicio-titulo">Guardar cada tabla limpia como consulta aparte</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>En cada consulta: <strong>Inicio</strong> → <strong>Cerrar y cargar en...</strong></li>
+            <li>Elige <strong>Solo crear conexión</strong> (para no generar hojas de más) o <strong>Tabla</strong> en una hoja específica</li>
+            <li>Asigna nombres descriptivos a cada consulta:</li>
+          </ol>
+          <table>
+            <tr><th>Archivo original</th><th>Nombre de la consulta</th></tr>
+            <tr><td>Curso - Finanzas.xlsx</td><td><code>Finanzas_Limpia</code></td></tr>
+            <tr><td>Curso - Desarrollador Web.xlsx</td><td><code>DesarrolladorWeb_Limpia</code></td></tr>
+            <tr><td>Curso - Diseño.xlsx</td><td><code>Diseño_Limpia</code></td></tr>
+            <tr><td>Udemia - Musica.csv</td><td><code>Musica_Limpia</code></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MÓDULO 2 ===== -->
+  <div class="modulo">
+    <div class="modulo-titulo">🔍 Módulo 2 — Depuración y Detección de Anomalías</div>
+    <p class="modulo-objetivo">Objetivo: Detectar errores y limpiar la base de datos.</p>
+
+    <!-- EJ 11 -->
+    <div class="ejercicio" id="ej11">
+      <button class="ejercicio-btn" onclick="toggle('ej11')">
+        <span class="num">11</span>
+        <span class="ejercicio-titulo">Quitar duplicados basándote en el ID</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Selecciona la columna <code>id</code></li>
+            <li>Pestaña <strong>Inicio</strong> → <strong>Quitar filas</strong> → <strong>Quitar duplicados</strong></li>
+            <li>Power Query conserva la primera ocurrencia y elimina las repetidas</li>
+            <li>Repite en las 4 consultas</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 12 -->
+    <div class="ejercicio" id="ej12">
+      <button class="ejercicio-btn" onclick="toggle('ej12')">
+        <span class="num">12</span>
+        <span class="ejercicio-titulo">Crear columna "ID Correcto" validando unicidad</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Ve a <strong>Inicio</strong> → <strong>Agrupar por</strong></li>
+            <li>Agrupa por columna <code>id</code></li>
+            <li>Nueva columna: <code>Conteo</code>, operación: <strong>Contar filas</strong> → Aceptar</li>
+            <li>Ahora agrega una columna condicional: <strong>Agregar columna</strong> → <strong>Columna condicional</strong></li>
+            <li>Nombre: <code>ID Correcto</code></li>
+            <li>Si <code>Conteo</code> = <code>1</code> → valor: <code>Correcto</code></li>
+            <li>Sino → valor: <code>Duplicado</code></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 13 -->
+    <div class="ejercicio" id="ej13">
+      <button class="ejercicio-btn" onclick="toggle('ej13')">
+        <span class="num">13</span>
+        <span class="ejercicio-titulo">Identificar y corregir precios negativos</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Clic en el filtro de la columna <code>precio</code></li>
+            <li><strong>Filtros de número</strong> → <strong>Menor que</strong> → escribe <code>0</code> → Aceptar</li>
+            <li>Verás solo los registros con precio negativo</li>
+            <li><strong>Opción A — Eliminar</strong>: selecciona esas filas → clic derecho → <strong>Quitar</strong></li>
+            <li><strong>Opción B — Corregir</strong>: agrega columna personalizada con la fórmula:</li>
+          </ol>
+          <pre>Number.Abs([precio])</pre>
+          <ol start="6">
+            <li>Renombra la nueva columna como <code>precio</code> y elimina la original</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 14 -->
+    <div class="ejercicio" id="ej14">
+      <button class="ejercicio-btn" onclick="toggle('ej14')">
+        <span class="num">14</span>
+        <span class="ejercicio-titulo">Corregir manualmente un error en nombre de curso</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Selecciona la columna <code>nombre</code></li>
+            <li><strong>Inicio</strong> → <strong>Reemplazar valores</strong></li>
+            <li>En <em>Valor que buscar</em>: escribe el nombre erróneo exacto (ej: <code>introdccion a python</code>)</li>
+            <li>En <em>Reemplazar por</em>: escribe el correcto (ej: <code>introduccion a python</code>)</li>
+            <li>Clic <strong>Aceptar</strong></li>
+          </ol>
+        </div>
+        <div class="nota">💡 El texto es sensible a mayúsculas/minúsculas. Asegúrate de que ya transformaste a minúsculas (ejercicio 5) antes de este paso.</div>
+      </div>
+    </div>
+
+    <!-- EJ 15 -->
+    <div class="ejercicio" id="ej15">
+      <button class="ejercicio-btn" onclick="toggle('ej15')">
+        <span class="num">15</span>
+        <span class="ejercicio-titulo">Transformar precios a moneda local</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <p>Ejemplo: convertir de USD a CLP multiplicando por 900.</p>
+        <div class="paso">
+          <ol>
+            <li><strong>Agregar columna</strong> → <strong>Columna personalizada</strong></li>
+            <li>Nombre: <code>precio_local</code></li>
+            <li>Fórmula:</li>
+          </ol>
+          <pre>[precio] * 900</pre>
+          <ol start="4">
+            <li>Cambia el tipo de la nueva columna a <strong>Número decimal</strong> o <strong>Moneda</strong></li>
+            <li>Puedes eliminar la columna original si ya no la necesitas</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 16 -->
+    <div class="ejercicio" id="ej16">
+      <button class="ejercicio-btn" onclick="toggle('ej16')">
+        <span class="num">16</span>
+        <span class="ejercicio-titulo">Validar visualizaciones &gt;10.000 sin suscriptores</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li><strong>Agregar columna</strong> → <strong>Columna personalizada</strong></li>
+            <li>Nombre: <code>Anomalia_Visualizaciones</code></li>
+            <li>Fórmula:</li>
+          </ol>
+          <pre>if [visualizaciones] > 10000 and [suscriptores] < 1
+then "Anomalía detectada"
+else "OK"</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 17 -->
+    <div class="ejercicio" id="ej17">
+      <button class="ejercicio-btn" onclick="toggle('ej17')">
+        <span class="num">17</span>
+        <span class="ejercicio-titulo">Etiquetar registros con precio = 0 como "Curso gratuito"</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li><strong>Agregar columna</strong> → <strong>Columna condicional</strong></li>
+            <li>Nombre: <code>tipo_precio</code></li>
+            <li>Configura la condición:
+              <ul>
+                <li>Nombre de columna: <code>precio</code></li>
+                <li>Operador: <strong>es igual a</strong></li>
+                <li>Valor: <code>0</code></li>
+                <li>Resultado: <code>Curso gratuito</code></li>
+              </ul>
+            </li>
+            <li>En el campo <em>De lo contrario</em>: <code>Curso de pago</code></li>
+            <li>Clic <strong>Aceptar</strong></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 18 -->
+    <div class="ejercicio" id="ej18">
+      <button class="ejercicio-btn" onclick="toggle('ej18')">
+        <span class="num">18</span>
+        <span class="ejercicio-titulo">Marcar cursos con visualizaciones &lt; 50 como "Bajo interés"</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li><strong>Agregar columna</strong> → <strong>Columna condicional</strong></li>
+            <li>Nombre: <code>nivel_interes</code></li>
+            <li>Condición: si <code>visualizaciones</code> es menor que <code>50</code> → <code>Bajo interés</code></li>
+            <li>De lo contrario: <code>Interés normal</code></li>
+            <li>Clic <strong>Aceptar</strong></li>
+          </ol>
+        </div>
+        <div class="nota">💡 Si prefieres solo filtrar (sin nueva columna): filtro en <code>visualizaciones</code> → <strong>Menor que</strong> → 50.</div>
+      </div>
+    </div>
+
+    <!-- EJ 19 -->
+    <div class="ejercicio" id="ej19">
+      <button class="ejercicio-btn" onclick="toggle('ej19')">
+        <span class="num">19</span>
+        <span class="ejercicio-titulo">Generar "Tipo de curso" según precio promedio (Premium/Estándar)</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <p>Primero calcula el promedio (ver ejercicio 24), luego usa ese valor aquí.</p>
+        <div class="paso">
+          <ol>
+            <li><strong>Agregar columna</strong> → <strong>Columna personalizada</strong></li>
+            <li>Nombre: <code>tipo_curso</code></li>
+            <li>Fórmula (reemplaza 49.99 por el promedio calculado):</li>
+          </ol>
+          <pre>if [precio] > 49.99 then "Premium" else "Estándar"</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 20 -->
+    <div class="ejercicio" id="ej20">
+      <button class="ejercicio-btn" onclick="toggle('ej20')">
+        <span class="num">20</span>
+        <span class="ejercicio-titulo">Detectar nombres con "masterclass" o "certificado"</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li><strong>Agregar columna</strong> → <strong>Columna personalizada</strong></li>
+            <li>Nombre: <code>categoria_especial</code></li>
+            <li>Fórmula:</li>
+          </ol>
+          <pre>if Text.Contains([nombre], "masterclass") or Text.Contains([nombre], "certificado")
+then "Destacado"
+else "Regular"</pre>
+          <ol start="4">
+            <li>Clic <strong>Aceptar</strong></li>
+          </ol>
+        </div>
+        <div class="nota">💡 Asegúrate de haber transformado a minúsculas (ejercicio 5) para que la búsqueda funcione correctamente.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MÓDULO 3 ===== -->
+  <div class="modulo">
+    <div class="modulo-titulo">🗂️ Módulo 3 — Consolidación y Creación de Base Maestra</div>
+    <p class="modulo-objetivo">Objetivo: Consolidar toda la información en una base única.</p>
+
+    <!-- EJ 21 -->
+    <div class="ejercicio" id="ej21">
+      <button class="ejercicio-btn" onclick="toggle('ej21')">
+        <span class="num">21</span>
+        <span class="ejercicio-titulo">Anexar las 4 tablas en "Base Maestra"</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>En el Editor de Power Query, selecciona la consulta <code>Finanzas_Limpia</code></li>
+            <li><strong>Inicio</strong> → <strong>Combinar</strong> → <strong>Anexar consultas</strong> → <strong>Anexar consultas como nuevas</strong></li>
+            <li>Elige la opción <strong>Tres o más tablas</strong></li>
+            <li>Agrega las 4 tablas limpias a la lista de tablas a anexar</li>
+            <li>Clic <strong>Aceptar</strong></li>
+            <li>Renombra la consulta resultante: <code>Base_Maestra</code></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 22 -->
+    <div class="ejercicio" id="ej22">
+      <button class="ejercicio-btn" onclick="toggle('ej22')">
+        <span class="num">22</span>
+        <span class="ejercicio-titulo">Agregar columna con largo del nombre del curso</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>En <code>Base_Maestra</code>, selecciona la columna <code>nombre</code></li>
+            <li>Pestaña <strong>Agregar columna</strong> → grupo <em>Desde texto</em> → <strong>Longitud</strong></li>
+            <li>Se crea automáticamente una columna con el número de caracteres</li>
+            <li>Renombra la columna a <code>largo_nombre</code></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 23 -->
+    <div class="ejercicio" id="ej23">
+      <button class="ejercicio-btn" onclick="toggle('ej23')">
+        <span class="num">23</span>
+        <span class="ejercicio-titulo">Agregar columna "Ganancias" (precio × suscriptores)</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li><strong>Agregar columna</strong> → <strong>Columna personalizada</strong></li>
+            <li>Nombre: <code>ganancias</code></li>
+            <li>Fórmula:</li>
+          </ol>
+          <pre>[precio] * [suscriptores]</pre>
+          <ol start="4">
+            <li>Clic <strong>Aceptar</strong></li>
+            <li>Cambia el tipo de la columna a <strong>Número decimal</strong> o <strong>Moneda</strong></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 24 -->
+    <div class="ejercicio" id="ej24">
+      <button class="ejercicio-btn" onclick="toggle('ej24')">
+        <span class="num">24</span>
+        <span class="ejercicio-titulo">Agregar "Precio promedio" a cada fila</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li><strong>Paso A — Calcular promedio:</strong> Clic derecho en <code>Base_Maestra</code> → <strong>Referencia</strong></li>
+            <li>Selecciona la columna <code>precio</code></li>
+            <li><strong>Transformar</strong> → <strong>Estadísticas</strong> → <strong>Media</strong></li>
+            <li>Obtendrás un número único. Renombra la consulta: <code>Precio_Promedio</code></li>
+            <li><strong>Paso B — Usarlo en Base_Maestra:</strong> Ve a <code>Base_Maestra</code></li>
+            <li><strong>Agregar columna</strong> → <strong>Columna personalizada</strong></li>
+            <li>Nombre: <code>precio_promedio</code></li>
+            <li>Fórmula: escribe el nombre de la consulta auxiliar:</li>
+          </ol>
+          <pre>Precio_Promedio</pre>
+        </div>
+        <div class="nota">💡 Esto inserta el mismo valor de promedio en todas las filas, útil para comparaciones.</div>
+      </div>
+    </div>
+
+    <!-- EJ 25 -->
+    <div class="ejercicio" id="ej25">
+      <button class="ejercicio-btn" onclick="toggle('ej25')">
+        <span class="num">25</span>
+        <span class="ejercicio-titulo">Calcular cantidad de cursos por Área</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Clic derecho en <code>Base_Maestra</code> → <strong>Referencia</strong></li>
+            <li><strong>Inicio</strong> → <strong>Agrupar por</strong></li>
+            <li>Agrupa por: <code>area</code></li>
+            <li>Nueva columna: <code>cantidad_cursos</code> → operación: <strong>Contar filas</strong></li>
+            <li>Clic <strong>Aceptar</strong></li>
+            <li>Renombra la consulta: <code>Cursos_Por_Area</code></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 26 -->
+    <div class="ejercicio" id="ej26">
+      <button class="ejercicio-btn" onclick="toggle('ej26')">
+        <span class="num">26</span>
+        <span class="ejercicio-titulo">Crear ID Maestro (Area_ID)</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>En <code>Base_Maestra</code> → <strong>Agregar columna</strong> → <strong>Columna personalizada</strong></li>
+            <li>Nombre: <code>id_maestro</code></li>
+            <li>Fórmula:</li>
+          </ol>
+          <pre>[area] & "_" & Text.From([id])</pre>
+          <ol start="4">
+            <li>Clic <strong>Aceptar</strong></li>
+          </ol>
+        </div>
+        <div class="nota">💡 Ejemplo resultado: <code>finanzas_101</code>, <code>diseño_45</code></div>
+      </div>
+    </div>
+
+    <!-- EJ 27 -->
+    <div class="ejercicio" id="ej27">
+      <button class="ejercicio-btn" onclick="toggle('ej27')">
+        <span class="num">27</span>
+        <span class="ejercicio-titulo">Columna "Popular" si suscriptores &gt; 100</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li><strong>Agregar columna</strong> → <strong>Columna condicional</strong></li>
+            <li>Nombre: <code>popular</code></li>
+            <li>Si <code>suscriptores</code> es mayor que <code>100</code> → <code>Sí</code></li>
+            <li>De lo contrario → <code>No</code></li>
+            <li>Clic <strong>Aceptar</strong></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 28 -->
+    <div class="ejercicio" id="ej28">
+      <button class="ejercicio-btn" onclick="toggle('ej28')">
+        <span class="num">28</span>
+        <span class="ejercicio-titulo">Ordenar por cantidad de suscriptores descendente</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Clic en el encabezado de la columna <code>suscriptores</code></li>
+            <li><strong>Inicio</strong> → <strong>Ordenar descendente</strong></li>
+            <li>O bien: clic derecho en la columna → <strong>Orden descendente</strong></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 29 -->
+    <div class="ejercicio" id="ej29">
+      <button class="ejercicio-btn" onclick="toggle('ej29')">
+        <span class="num">29</span>
+        <span class="ejercicio-titulo">Crear "Ranking de suscripciones"</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <p>Asegúrate de haber ordenado por suscriptores descendente (ejercicio 28) antes de este paso.</p>
+        <div class="paso">
+          <ol>
+            <li>Pestaña <strong>Agregar columna</strong> → <strong>Columna de índice</strong> → <strong>Desde 1</strong></li>
+            <li>Se crea una columna numerada del 1 en adelante</li>
+            <li>Renombra la columna: <code>ranking_suscripciones</code></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 30 -->
+    <div class="ejercicio" id="ej30">
+      <button class="ejercicio-btn" onclick="toggle('ej30')">
+        <span class="num">30</span>
+        <span class="ejercicio-titulo">Filtrar los 10 cursos más exitosos</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Verifica que la tabla esté ordenada por <code>suscriptores</code> descendente (ejercicio 28)</li>
+            <li><strong>Inicio</strong> → <strong>Quitar filas</strong> → <strong>Mantener filas superiores</strong></li>
+            <li>Número de filas: <code>10</code></li>
+            <li>Clic <strong>Aceptar</strong></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MÓDULO 4 ===== -->
+  <div class="modulo">
+    <div class="modulo-titulo">📊 Módulo 4 — Análisis Avanzado y Creación de Indicadores</div>
+    <p class="modulo-objetivo">Objetivo: Aplicar análisis y visualización avanzada.</p>
+
+    <!-- EJ 31 -->
+    <div class="ejercicio" id="ej31">
+      <button class="ejercicio-btn" onclick="toggle('ej31')">
+        <span class="num">31</span>
+        <span class="ejercicio-titulo">Filtrar cursos con ganancias &gt; promedio</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li><strong>Paso A:</strong> Crea consulta <code>Ganancias_Promedio</code>: referencia de <code>Base_Maestra</code> → selecciona <code>ganancias</code> → <strong>Transformar</strong> → <strong>Estadísticas</strong> → <strong>Media</strong></li>
+            <li><strong>Paso B:</strong> En <code>Base_Maestra</code> → <strong>Agregar columna</strong> → <strong>Columna personalizada</strong></li>
+            <li>Nombre: <code>sobre_promedio_ganancias</code></li>
+            <li>Fórmula:</li>
+          </ol>
+          <pre>if [ganancias] > Ganancias_Promedio then "Sobre promedio" else "Bajo promedio"</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 32 -->
+    <div class="ejercicio" id="ej32">
+      <button class="ejercicio-btn" onclick="toggle('ej32')">
+        <span class="num">32</span>
+        <span class="ejercicio-titulo">Filtrar: visualizaciones &gt;10.000 y suscriptores &lt;50</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Clic en el filtro de la columna <code>visualizaciones</code></li>
+            <li><strong>Filtros de número</strong> → <strong>Mayor que</strong> → escribe <code>10000</code> → Aceptar</li>
+            <li>Clic en el filtro de la columna <code>suscriptores</code></li>
+            <li><strong>Filtros de número</strong> → <strong>Menor que</strong> → escribe <code>50</code> → Aceptar</li>
+          </ol>
+        </div>
+        <div class="nota">💡 Los filtros se aplican de forma acumulativa (condición AND). Los registros resultantes cumplen ambas condiciones a la vez.</div>
+      </div>
+    </div>
+
+    <!-- EJ 33 -->
+    <div class="ejercicio" id="ej33">
+      <button class="ejercicio-btn" onclick="toggle('ej33')">
+        <span class="num">33</span>
+        <span class="ejercicio-titulo">Calcular porcentaje de conversión</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <p>La conversión representa qué porcentaje de personas que vieron el curso se suscribieron.</p>
+        <div class="paso">
+          <ol>
+            <li><strong>Agregar columna</strong> → <strong>Columna personalizada</strong></li>
+            <li>Nombre: <code>conversion_pct</code></li>
+            <li>Fórmula (con protección ante división por cero):</li>
+          </ol>
+          <pre>if [visualizaciones] = 0
+then 0
+else ([suscriptores] / [visualizaciones]) * 100</pre>
+          <ol start="4">
+            <li>Cambia el tipo a <strong>Número decimal</strong></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 34 -->
+    <div class="ejercicio" id="ej34">
+      <button class="ejercicio-btn" onclick="toggle('ej34')">
+        <span class="num">34</span>
+        <span class="ejercicio-titulo">Detectar conversión &lt;1% y marcar "Urgente mejorar"</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li><strong>Agregar columna</strong> → <strong>Columna condicional</strong></li>
+            <li>Nombre: <code>alerta_conversion</code></li>
+            <li>Si <code>conversion_pct</code> es menor que <code>1</code> → <code>Urgente mejorar</code></li>
+            <li>De lo contrario → <code>OK</code></li>
+            <li>Clic <strong>Aceptar</strong></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 35 -->
+    <div class="ejercicio" id="ej35">
+      <button class="ejercicio-btn" onclick="toggle('ej35')">
+        <span class="num">35</span>
+        <span class="ejercicio-titulo">Agrupar por Área: promedio de precio y ganancias</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Clic derecho en <code>Base_Maestra</code> → <strong>Referencia</strong></li>
+            <li><strong>Inicio</strong> → <strong>Agrupar por</strong></li>
+            <li>Agrupa por: <code>area</code></li>
+            <li>Agrega dos columnas de agregación:
+              <ul>
+                <li><code>precio_promedio</code> → operación: <strong>Media</strong> → columna: <code>precio</code></li>
+                <li><code>ganancias_promedio</code> → operación: <strong>Media</strong> → columna: <code>ganancias</code></li>
+              </ul>
+            </li>
+            <li>Clic <strong>Aceptar</strong></li>
+            <li>Renombra la consulta: <code>Resumen_Por_Area</code></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 36 -->
+    <div class="ejercicio" id="ej36">
+      <button class="ejercicio-btn" onclick="toggle('ej36')">
+        <span class="num">36</span>
+        <span class="ejercicio-titulo">Crear tabla dinámica de Área vs Ganancias</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Carga <code>Resumen_Por_Area</code> a Excel: <strong>Cerrar y cargar en...</strong> → <strong>Tabla</strong></li>
+            <li>Clic en cualquier celda de la tabla cargada</li>
+            <li><strong>Insertar</strong> → <strong>Tabla dinámica</strong></li>
+            <li>En el panel de campos:
+              <ul>
+                <li>Arrastra <code>area</code> a <strong>Filas</strong></li>
+                <li>Arrastra <code>ganancias_promedio</code> a <strong>Valores</strong></li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 37 -->
+    <div class="ejercicio" id="ej37">
+      <button class="ejercicio-btn" onclick="toggle('ej37')">
+        <span class="num">37</span>
+        <span class="ejercicio-titulo">Gráfico de barras: cantidad de cursos por Área</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Carga <code>Cursos_Por_Area</code> a Excel</li>
+            <li>Selecciona todas las celdas con datos (columnas <code>area</code> y <code>cantidad_cursos</code>)</li>
+            <li><strong>Insertar</strong> → <strong>Gráfico de barras</strong> → <strong>Barras agrupadas</strong></li>
+            <li>El eje X mostrará las áreas y el eje Y la cantidad de cursos</li>
+            <li>Agrega título al gráfico: <em>Cursos por Área</em></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 38 -->
+    <div class="ejercicio" id="ej38">
+      <button class="ejercicio-btn" onclick="toggle('ej38')">
+        <span class="num">38</span>
+        <span class="ejercicio-titulo">Gráfico de pastel: distribución de suscriptores</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Agrega a <code>Resumen_Por_Area</code> la suma de suscriptores por área (Agrupar por → Suma)</li>
+            <li>Carga a Excel</li>
+            <li>Selecciona las columnas <code>area</code> y <code>suma_suscriptores</code></li>
+            <li><strong>Insertar</strong> → <strong>Gráfico circular</strong> → <strong>Pastel 2D</strong></li>
+            <li>Agrega etiquetas de datos: clic derecho en el gráfico → <strong>Agregar etiquetas de datos</strong></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 39 -->
+    <div class="ejercicio" id="ej39">
+      <button class="ejercicio-btn" onclick="toggle('ej39')">
+        <span class="num">39</span>
+        <span class="ejercicio-titulo">Gráfico de dispersión: Precio vs Suscriptores</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Carga <code>Base_Maestra</code> a Excel</li>
+            <li>Selecciona las columnas <code>precio</code> y <code>suscriptores</code></li>
+            <li><strong>Insertar</strong> → <strong>Dispersión (XY)</strong> → <strong>Solo marcadores</strong></li>
+            <li>Eje X: <code>precio</code>, eje Y: <code>suscriptores</code></li>
+            <li>Agrega línea de tendencia: clic derecho en un punto → <strong>Agregar línea de tendencia</strong> → Lineal</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 40 -->
+    <div class="ejercicio" id="ej40">
+      <button class="ejercicio-btn" onclick="toggle('ej40')">
+        <span class="num">40</span>
+        <span class="ejercicio-titulo">Lista top 5 cursos más rentables</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>En <code>Base_Maestra</code>, ordena por <code>ganancias</code> descendente</li>
+            <li><strong>Inicio</strong> → <strong>Quitar filas</strong> → <strong>Mantener filas superiores</strong></li>
+            <li>Número de filas: <code>5</code></li>
+            <li>Clic <strong>Aceptar</strong></li>
+            <li>Carga a Excel como una tabla en su propia hoja</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MÓDULO 5 ===== -->
+  <div class="modulo">
+    <div class="modulo-titulo">🔎 Módulo 5 — Análisis Sin Suscriptores y Conclusiones</div>
+    <p class="modulo-objetivo">Objetivo: Interpretar los datos y proponer acciones de mejora.</p>
+
+    <!-- EJ 41 -->
+    <div class="ejercicio" id="ej41">
+      <button class="ejercicio-btn" onclick="toggle('ej41')">
+        <span class="num">41</span>
+        <span class="ejercicio-titulo">Filtrar cursos sin suscriptores</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>En <code>Base_Maestra</code>, clic en el filtro de la columna <code>suscriptores</code></li>
+            <li><strong>Filtros de número</strong> → <strong>Es igual a</strong> → <code>0</code></li>
+            <li>Clic <strong>Aceptar</strong></li>
+            <li>Guarda esta vista como nueva consulta: clic derecho → <strong>Referencia</strong> → aplica el filtro → renombra como <code>Cursos_Sin_Suscriptores</code></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 42 -->
+    <div class="ejercicio" id="ej42">
+      <button class="ejercicio-btn" onclick="toggle('ej42')">
+        <span class="num">42</span>
+        <span class="ejercicio-titulo">Resumen de cursos sin suscriptores por Área</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>En la consulta <code>Cursos_Sin_Suscriptores</code></li>
+            <li><strong>Inicio</strong> → <strong>Agrupar por</strong></li>
+            <li>Agrupa por: <code>area</code></li>
+            <li>Nueva columna: <code>cantidad</code> → operación: <strong>Contar filas</strong></li>
+            <li>Clic <strong>Aceptar</strong></li>
+            <li>Renombra la consulta: <code>SinSubs_Por_Area</code></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 43 -->
+    <div class="ejercicio" id="ej43">
+      <button class="ejercicio-btn" onclick="toggle('ej43')">
+        <span class="num">43</span>
+        <span class="ejercicio-titulo">Analizar precio promedio de cursos sin suscriptores</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Crea una referencia de <code>Cursos_Sin_Suscriptores</code></li>
+            <li>Selecciona la columna <code>precio</code></li>
+            <li><strong>Transformar</strong> → <strong>Estadísticas</strong> → <strong>Media</strong></li>
+            <li>Obtendrás el precio promedio de los cursos sin suscriptores</li>
+            <li>Compara este valor con el promedio global (ejercicio 24)</li>
+          </ol>
+        </div>
+        <div class="nota">💡 Si el precio promedio de los cursos sin suscriptores es mayor al global, el precio podría ser una barrera.</div>
+      </div>
+    </div>
+
+    <!-- EJ 44 -->
+    <div class="ejercicio" id="ej44">
+      <button class="ejercicio-btn" onclick="toggle('ej44')">
+        <span class="num">44</span>
+        <span class="ejercicio-titulo">Analizar visualizaciones de cursos sin suscriptores</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Crea una referencia de <code>Cursos_Sin_Suscriptores</code></li>
+            <li>Selecciona la columna <code>visualizaciones</code></li>
+            <li><strong>Transformar</strong> → <strong>Estadísticas</strong> → <strong>Media</strong></li>
+            <li>Anota el promedio de visualizaciones</li>
+            <li>Compara con el promedio global de visualizaciones de toda la base</li>
+          </ol>
+        </div>
+        <div class="nota">💡 Si las visualizaciones son bajas, el problema es de visibilidad/marketing. Si son altas, el problema está en el contenido o precio.</div>
+      </div>
+    </div>
+
+    <!-- EJ 45 -->
+    <div class="ejercicio" id="ej45">
+      <button class="ejercicio-btn" onclick="toggle('ej45')">
+        <span class="num">45</span>
+        <span class="ejercicio-titulo">Tabla dinámica: cursos sin suscriptores por Área</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Carga <code>SinSubs_Por_Area</code> a Excel</li>
+            <li>Clic en cualquier celda → <strong>Insertar</strong> → <strong>Tabla dinámica</strong></li>
+            <li>Arrastra <code>area</code> a <strong>Filas</strong></li>
+            <li>Arrastra <code>cantidad</code> a <strong>Valores</strong> (Suma)</li>
+            <li>Opcionalmente agrega un filtro por área para análisis específico</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 46 -->
+    <div class="ejercicio" id="ej46">
+      <button class="ejercicio-btn" onclick="toggle('ej46')">
+        <span class="num">46</span>
+        <span class="ejercicio-titulo">Gráfico de barras: precios promedio de cursos sin suscriptores</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>En <code>Cursos_Sin_Suscriptores</code>, crea agrupación por <code>area</code> con Media de <code>precio</code></li>
+            <li>Carga a Excel</li>
+            <li>Selecciona los datos → <strong>Insertar</strong> → <strong>Gráfico de barras</strong> → <strong>Barras agrupadas</strong></li>
+            <li>Título sugerido: <em>Precio promedio de cursos sin suscriptores por Área</em></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 47 -->
+    <div class="ejercicio" id="ej47">
+      <button class="ejercicio-btn" onclick="toggle('ej47')">
+        <span class="num">47</span>
+        <span class="ejercicio-titulo">Escribir 3 posibles causas de falta de inscripción</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <table>
+            <tr><th>#</th><th>Causa</th><th>Indicador en los datos</th></tr>
+            <tr>
+              <td>1</td>
+              <td><strong>Precio elevado</strong>: el costo supera la disposición de pago del público objetivo</td>
+              <td>Precio promedio de sin-subs mayor al global</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><strong>Falta de visibilidad</strong>: pocas visualizaciones indican que el curso no se está promocionando</td>
+              <td>Visualizaciones muy bajas o cercanas a cero</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><strong>Contenido poco atractivo</strong>: el título/descripción no comunica el valor del curso</td>
+              <td>Muchas visualizaciones pero conversión = 0%</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 48 -->
+    <div class="ejercicio" id="ej48">
+      <button class="ejercicio-btn" onclick="toggle('ej48')">
+        <span class="num">48</span>
+        <span class="ejercicio-titulo">Proponer 3 soluciones para mejorar inscripciones</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <table>
+            <tr><th>#</th><th>Solución</th><th>Acción concreta</th></tr>
+            <tr>
+              <td>1</td>
+              <td><strong>Ajuste de precios</strong></td>
+              <td>Aplicar descuentos temporales, ofrecer cupones o reposicionar en el mercado</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><strong>Campaña de marketing</strong></td>
+              <td>Aumentar presencia en redes sociales, SEO y campañas pagadas (Google Ads, Meta)</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><strong>Mejora del contenido</strong></td>
+              <td>Actualizar temario, mejorar miniatura/portada y reescribir descripción con foco en beneficios</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 49 -->
+    <div class="ejercicio" id="ej49">
+      <button class="ejercicio-btn" onclick="toggle('ej49')">
+        <span class="num">49</span>
+        <span class="ejercicio-titulo">Crear hoja "Problemas Detectados y Soluciones"</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>En Excel, clic derecho en una pestaña de hoja → <strong>Insertar</strong> → <strong>Hoja de cálculo</strong></li>
+            <li>Renombra la hoja: <code>Problemas y Soluciones</code></li>
+            <li>Crea esta tabla de dos columnas:</li>
+          </ol>
+          <table>
+            <tr><th>Problema Detectado</th><th>Solución Propuesta</th></tr>
+            <tr><td>Cursos con precio negativo</td><td>Corregir precio o eliminar el registro</td></tr>
+            <tr><td>IDs duplicados</td><td>Deduplicar por columna id</td></tr>
+            <tr><td>Campos nulos en nombre/área</td><td>Completar datos o marcar como "desconocido"</td></tr>
+            <tr><td>Conversión menor al 1%</td><td>Revisar contenido, precio y descripción del curso</td></tr>
+            <tr><td>Cursos sin ningún suscriptor</td><td>Campaña de marketing y revisión de precio</td></tr>
+            <tr><td>Visualizaciones altas sin conversión</td><td>Mejorar página del curso y propuesta de valor</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJ 50 -->
+    <div class="ejercicio" id="ej50">
+      <button class="ejercicio-btn" onclick="toggle('ej50')">
+        <span class="num">50</span>
+        <span class="ejercicio-titulo">Plan de acción para mejorar rendimiento</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="ejercicio-contenido">
+        <div class="paso">
+          <ol>
+            <li>Crea una hoja nueva: <code>Plan de Acción</code></li>
+            <li>Estructura con 4 columnas: Tarea | Responsable | Plazo | Estado</li>
+          </ol>
+          <table>
+            <tr><th>Tarea</th><th>Responsable</th><th>Plazo</th><th>Estado</th></tr>
+            <tr><td>Revisar y corregir precios negativos</td><td>Analista de datos</td><td>Semana 1</td><td>Pendiente</td></tr>
+            <tr><td>Limpiar registros duplicados</td><td>Analista de datos</td><td>Semana 1</td><td>Pendiente</td></tr>
+            <tr><td>Campaña para cursos sin suscriptores</td><td>Equipo de Marketing</td><td>Semana 2–3</td><td>Pendiente</td></tr>
+            <tr><td>Revisión de cursos con baja conversión</td><td>Instructores</td><td>Semana 2–4</td><td>Pendiente</td></tr>
+            <tr><td>Ajuste de precios según mercado</td><td>Gerencia de Producto</td><td>Semana 3</td><td>Pendiente</td></tr>
+            <tr><td>Monitoreo mensual de métricas clave</td><td>Equipo BI</td><td>Mensual</td><td>Recurrente</td></tr>
+          </table>
+        </div>
+        <div class="nota">✅ ¡Felicitaciones! Completaste los 50 ejercicios de la Mega Guía Power Query.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Mega Guía Power Query · 50 ejercicios · 5 módulos</p>
+</footer>
+
+<script>
+  function toggle(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('abierto');
+  }
+</script>
+
+</body>
+</html>
